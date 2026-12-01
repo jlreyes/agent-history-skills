@@ -1,5 +1,5 @@
-// Compares the locally-installed Claude Code / Codex / Cursor CLI versions
-// (installed by the workflow steps just before this runs) against
+// Compares the locally-installed Antigravity / Claude Code / Codex / Cursor
+// CLI versions (installed by the workflow steps just before this runs) against
 // .github/tracked-versions.json and reports drift via $GITHUB_OUTPUT.
 // Read-only: does not write the state file or commit anything, and does not
 // edit any skill content — see README.md "Staying current" for why (a
@@ -12,6 +12,7 @@ import { execFileSync } from "node:child_process";
 const STATE_PATH = fileURLToPath(new URL("../tracked-versions.json", import.meta.url));
 
 const LABELS = {
+  antigravity_cli_version: "Antigravity CLI (agy)",
   claude_code_version: "Claude Code CLI",
   codex_cli_version: "Codex CLI",
   cursor_agent_version: "Cursor CLI (agent)",
@@ -29,14 +30,17 @@ function readVersion(cmd, args) {
 const previous = JSON.parse(readFileSync(STATE_PATH, "utf8"));
 
 // Raw examples this parsing expects:
+//   agy --version    -> "1.5.21"
 //   claude --version -> "2.1.197 (Claude Code)"
 //   codex --version  -> "codex-cli 0.142.4"
 //   agent --version  -> "2026.06.29-2ad2186"
+const rawAntigravity = readVersion("agy", ["--version"]);
 const rawClaude = readVersion("claude", ["--version"]);
 const rawCodex = readVersion("codex", ["--version"]);
 const rawCursor = readVersion("agent", ["--version"]);
 
 const current = {
+  antigravity_cli_version: rawAntigravity?.split(/\s+/)[0] ?? previous.antigravity_cli_version,
   claude_code_version: rawClaude?.split(" ")[0] ?? previous.claude_code_version,
   codex_cli_version: rawCodex?.split(" ").pop() ?? previous.codex_cli_version,
   cursor_agent_version: rawCursor ?? previous.cursor_agent_version,

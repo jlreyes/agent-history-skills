@@ -4,6 +4,7 @@
 
 | Skill | Agent | Where the history lives |
 |-------|-------|------------------------|
+| [`exploring-antigravity-history`](skills/exploring-antigravity-history/SKILL.md) | Google Antigravity (App, IDE, `agy` CLI) | SQLite indexes + JSONL transcripts in `~/.gemini/antigravity*/` |
 | [`exploring-claude-sessions`](skills/exploring-claude-sessions/SKILL.md) | Claude Code | JSONL transcripts in `~/.claude/projects/` |
 | [`exploring-codex-sessions`](skills/exploring-codex-sessions/SKILL.md) | OpenAI Codex CLI | JSONL rollouts in `~/.codex/sessions/` |
 | [`exploring-cursor-history`](skills/exploring-cursor-history/SKILL.md) | Cursor IDE | SQLite databases in `~/Library/Application Support/Cursor/` |
@@ -29,18 +30,18 @@ Or manually: copy any directory under `skills/` into `~/.claude/skills/` (Claude
 ## Staying current
 
 A scheduled GitHub Action (`.github/workflows/check-upstream.yml`, weekly)
-installs the current Claude Code, Codex, and Cursor CLIs fresh and diffs
-their `--version` output against `.github/tracked-versions.json`, opening or
-updating a tracking issue when something changed. It is deliberately dumb —
+installs the current Antigravity, Claude Code, Codex, and Cursor CLIs fresh and
+diffs their `--version` output against `.github/tracked-versions.json`, opening
+or updating a tracking issue when something changed. It is deliberately dumb —
 no LLM calls, no secrets, no auto-commits — and only tells you *that*
 something shipped a new version.
 
-**Coverage gap**: this only catches CLI drift. `exploring-cursor-history`
-also documents the Cursor **IDE** app's on-disk schema (`composerData`/bubble
-`_v` versions), and GitHub-hosted runners can't install or run a macOS
-desktop GUI app — so an IDE-only schema change won't trip this check. That
-skill still needs an occasional manual re-verification pass on a machine
-with the Cursor app installed.
+**Coverage gap**: this only catches CLI drift. `exploring-cursor-history` and
+`exploring-antigravity-history` also document desktop app schemas (`Cursor.app`
+and `Antigravity.app`), and GitHub-hosted Linux runners don't install macOS
+desktop GUI apps — so a desktop-only schema change won't trip this check. Those
+skills still need an occasional manual re-verification pass on a machine with
+the desktop apps installed.
 
 ### Resolving drift
 
@@ -78,7 +79,7 @@ delete`.
 
 ## Compatibility
 
-- Verified on macOS. Storage locations are platform-specific; Linux and Windows equivalents are given where known (`exploring-cursor-history` documents all three).
+- Verified on macOS. Storage locations are platform-specific; Linux and Windows equivalents are given where known (`exploring-cursor-history` and `exploring-antigravity-history` document all three).
 - The skills teach the storage data models and compose queries from built-in tools (`jq`, `sqlite3`, `grep`) rather than bundling helper scripts — agents can adapt the recipes to any question.
 - All database access is read-only.
 

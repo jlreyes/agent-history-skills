@@ -22,10 +22,14 @@ jobs:
           node-version: "26"
 
       # Installers are the official ones (native/curl, not npm — matches how
-      # each tool is actually distributed) and all put a symlink under
+      # each tool is actually distributed) and all put a binary or symlink under
       # ~/.local/bin. continue-on-error means one broken installer doesn't
-      # block detecting drift in the other two; check-versions.mjs falls
-      # back to the previous tracked value for whichever CLI it can't find.
+      # block detecting drift in the others; check-versions.mjs falls back to
+      # the previous tracked value for whichever CLI it can't find.
+      - name: Install Antigravity CLI
+        run: curl -fsSL https://antigravity.google/cli/install.sh | bash
+        continue-on-error: true
+
       - name: Install Claude Code CLI
         run: curl -fsSL https://claude.ai/install.sh | bash
         continue-on-error: true
@@ -61,8 +65,8 @@ jobs:
           This job only diffs installed \`--version\` output against
           \`.github/tracked-versions.json\`. It deliberately does not edit
           skill content or open a PR — re-verification needs a machine with
-          a real history corpus for all three tools and the Cursor desktop
-          app installed, none of which a GitHub runner has.
+          a real history corpus for the affected tools and the Cursor or
+          Antigravity desktop app installed, none of which a GitHub runner has.
 
           **To resolve:** on such a machine, run the
           \`/refresh-history-skills\` command (see

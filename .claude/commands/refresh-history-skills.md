@@ -5,7 +5,7 @@ allowed-tools: Read, Edit, Write, Bash, WebFetch, WebSearch, Agent
 
 # Refresh the agent-history skills
 
-This repo documents where three coding agents store local conversation history
+This repo documents where four coding agents store local conversation history
 and how to read it. Each skill is a `SKILL.md` (recipes + quick reference) and a
 `data-model.md` (full schema, verified against a specific CLI version and date),
 plus a `references/` directory of archived historical schema snapshots — old
@@ -14,15 +14,17 @@ documented instead of being overwritten.
 
 | Skill | Tool | CLI | Storage |
 |---|---|---|---|
+| `skills/exploring-antigravity-history` | Google Antigravity (App + IDE + CLI) | `agy` | `~/.gemini/antigravity*/`, `~/.gemini/config/` |
 | `skills/exploring-claude-sessions` | Claude Code | `claude` | `~/.claude/` |
 | `skills/exploring-codex-sessions` | OpenAI Codex CLI | `codex` | `~/.codex/` |
 | `skills/exploring-cursor-history` | Cursor (IDE + CLI) | `agent` | `~/Library/Application Support/Cursor/`, `~/.cursor/`, `~/.config/cursor/` |
 
 Run this on a machine with real history for each affected tool and, when Cursor
-is affected, ideally with the Cursor **IDE** app installed — CI cannot verify
-the IDE's SQLite model at all, and a bare runner has no real corpus to
-enumerate against. A partial refresh may cover only the affected skills; leave
-unselected skills and their tracked versions alone.
+or Antigravity is affected, ideally with the desktop app (`Cursor.app` /
+`Antigravity.app`) installed — CI cannot verify desktop GUI app schemas, and a
+bare runner has no real corpus to enumerate against. A partial refresh may
+cover only the affected skills; leave unselected skills and their tracked
+versions alone.
 
 ## 1. Establish ground truth
 
@@ -30,12 +32,15 @@ For each selected tool, update its CLI to current, then record its exact
 version. The following are alternatives; run only the lines for selected tools:
 
 ```bash
+if command -v agy >/dev/null 2>&1; then agy update; else curl -fsSL https://antigravity.google/cli/install.sh | bash; fi
 curl -fsSL https://claude.ai/install.sh | bash
 curl -fsSL https://chatgpt.com/codex/install.sh | sh
 curl https://cursor.com/install -fsS | bash
+agy --version
 claude --version
 codex --version
 agent --version
+defaults read /Applications/Antigravity.app/Contents/Info.plist CFBundleShortVersionString
 defaults read /Applications/Cursor.app/Contents/Info.plist CFBundleShortVersionString
 ```
 
