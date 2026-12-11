@@ -5,7 +5,7 @@ allowed-tools: Read, Edit, Write, Bash, WebFetch, WebSearch, Agent
 
 # Refresh the agent-history skills
 
-This repo documents where four coding agents store local conversation history
+This repo documents where five coding agents store local conversation history
 and how to read it. Each skill is a `SKILL.md` (recipes + quick reference) and a
 `data-model.md` (full schema, verified against a specific CLI version and date),
 plus a `references/` directory of archived historical schema snapshots — old
@@ -18,10 +18,11 @@ documented instead of being overwritten.
 | `skills/exploring-claude-sessions` | Claude Code | `claude` | `~/.claude/` |
 | `skills/exploring-codex-sessions` | OpenAI Codex CLI | `codex` | `~/.codex/` |
 | `skills/exploring-cursor-history` | Cursor (IDE + CLI) | `agent` | `~/Library/Application Support/Cursor/`, `~/.cursor/`, `~/.config/cursor/` |
+| `skills/exploring-t3-code-history` | T3 Code (Desktop app + CLI + server) | `t3` | `~/.t3/userdata/` (`T3CODE_HOME`) |
 
-Run this on a machine with real history for each affected tool and, when Cursor
-or Antigravity is affected, ideally with the desktop app (`Cursor.app` /
-`Antigravity.app`) installed — CI cannot verify desktop GUI app schemas, and a
+Run this on a machine with real history for each affected tool and, when Cursor,
+Antigravity, or T3 Code is affected, ideally with the desktop app (`Cursor.app`,
+`Antigravity.app`, or `T3 Code (Beta).app`) installed — CI cannot verify desktop GUI app schemas, and a
 bare runner has no real corpus to enumerate against. A partial refresh may
 cover only the affected skills; leave unselected skills and their tracked
 versions alone.
@@ -36,12 +37,15 @@ if command -v agy >/dev/null 2>&1; then agy update; else curl -fsSL https://anti
 curl -fsSL https://claude.ai/install.sh | bash
 curl -fsSL https://chatgpt.com/codex/install.sh | sh
 curl https://cursor.com/install -fsS | bash
+if command -v t3 >/dev/null 2>&1; then t3 update --yes; elif [ -x "$HOME/.local/bin/t3" ]; then "$HOME/.local/bin/t3" update --yes; elif [ ! -x "$HOME/.t3/bin/t3" ]; then curl -fsSL https://t3.codes/install.sh | sh; fi
 agy --version
 claude --version
 codex --version
 agent --version
+"$(command -v t3 || { [ -x "$HOME/.t3/bin/t3" ] && echo "$HOME/.t3/bin/t3"; } || echo "$HOME/.local/bin/t3")" --version
 defaults read /Applications/Antigravity.app/Contents/Info.plist CFBundleShortVersionString
 defaults read /Applications/Cursor.app/Contents/Info.plist CFBundleShortVersionString
+defaults read "/Applications/T3 Code (Beta).app/Contents/Info.plist" CFBundleShortVersionString
 ```
 
 Compare selected tools against `.github/tracked-versions.json` and against each

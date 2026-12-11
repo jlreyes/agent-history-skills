@@ -44,6 +44,10 @@ jobs:
         run: curl https://cursor.com/install -fsS | bash
         continue-on-error: true
 
+      - name: Install T3 Code CLI
+        run: curl -fsSL https://t3.codes/install.sh | sh
+        continue-on-error: true
+
       - name: Put installed CLIs on PATH
         run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
@@ -65,8 +69,8 @@ jobs:
           This job only diffs installed \`--version\` output against
           \`.github/tracked-versions.json\`. It deliberately does not edit
           skill content or open a PR — re-verification needs a machine with
-          a real history corpus for the affected tools and the Cursor or
-          Antigravity desktop app installed, none of which a GitHub runner has.
+          a real history corpus for the affected tools and the Cursor,
+          Antigravity, or T3 Code desktop app installed, none of which a GitHub runner has.
 
           **To resolve:** on such a machine, run the
           \`/refresh-history-skills\` command (see
