@@ -2,5 +2,6 @@
   "antigravity_cli_version": "1.5.21",
   "claude_code_version": "2.1.314",
   "codex_cli_version": "0.166.0",
-  "cursor_agent_version": "2026.09.02-c22c1a3"
+  "cursor_agent_version": "2026.09.02-c22c1a3",
+  "t3_code_version": "0.1.13"
 }

@@ -8,6 +8,7 @@
 | [`exploring-claude-sessions`](skills/exploring-claude-sessions/SKILL.md) | Claude Code | JSONL transcripts in `~/.claude/projects/` |
 | [`exploring-codex-sessions`](skills/exploring-codex-sessions/SKILL.md) | OpenAI Codex CLI | JSONL rollouts in `~/.codex/sessions/` |
 | [`exploring-cursor-history`](skills/exploring-cursor-history/SKILL.md) | Cursor IDE | SQLite databases in `~/Library/Application Support/Cursor/` |
+| [`exploring-t3-code-history`](skills/exploring-t3-code-history/SKILL.md) | T3 Code (Desktop app, `t3` CLI, server) | SQLite databases in `~/.t3/userdata/` |
 
 Each skill teaches an agent how to choose the best available reader, then locate session files, decode the storage schema, and run verified fallback recipes: list recent sessions, search across all history by keyword, dump a full transcript as readable markdown, and resume a found session.
 
@@ -30,15 +31,15 @@ Or manually: copy any directory under `skills/` into `~/.claude/skills/` (Claude
 ## Staying current
 
 A scheduled GitHub Action (`.github/workflows/check-upstream.yml`, weekly)
-installs the current Antigravity, Claude Code, Codex, and Cursor CLIs fresh and
+installs the current Antigravity, Claude Code, Codex, Cursor, and T3 Code CLIs fresh and
 diffs their `--version` output against `.github/tracked-versions.json`, opening
 or updating a tracking issue when something changed. It is deliberately dumb —
 no LLM calls, no secrets, no auto-commits — and only tells you *that*
 something shipped a new version.
 
-**Coverage gap**: this only catches CLI drift. `exploring-cursor-history` and
-`exploring-antigravity-history` also document desktop app schemas (`Cursor.app`
-and `Antigravity.app`), and GitHub-hosted Linux runners don't install macOS
+**Coverage gap**: this only catches CLI drift. `exploring-cursor-history`,
+`exploring-antigravity-history`, and `exploring-t3-code-history` also document desktop app schemas (`Cursor.app`,
+`Antigravity.app`, and `T3 Code (Beta).app`), and GitHub-hosted Linux runners don't install macOS
 desktop GUI apps — so a desktop-only schema change won't trip this check. Those
 skills still need an occasional manual re-verification pass on a machine with
 the desktop apps installed.
@@ -79,7 +80,7 @@ delete`.
 
 ## Compatibility
 
-- Verified on macOS. Storage locations are platform-specific; Linux and Windows equivalents are given where known (`exploring-cursor-history` and `exploring-antigravity-history` document all three).
+- Verified on macOS. Storage locations are platform-specific; Linux and Windows equivalents are given where known (`exploring-cursor-history`, `exploring-antigravity-history`, and `exploring-t3-code-history` document all three).
 - The skills teach the storage data models and compose queries from built-in tools (`jq`, `sqlite3`, `grep`) rather than bundling helper scripts — agents can adapt the recipes to any question.
 - All database access is read-only.
 

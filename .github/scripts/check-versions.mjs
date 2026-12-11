@@ -1,4 +1,4 @@
-// Compares the locally-installed Antigravity / Claude Code / Codex / Cursor
+// Compares the locally-installed Antigravity / Claude Code / Codex / Cursor / T3 Code
 // CLI versions (installed by the workflow steps just before this runs) against
 // .github/tracked-versions.json and reports drift via $GITHUB_OUTPUT.
 // Read-only: does not write the state file or commit anything, and does not
@@ -16,6 +16,7 @@ const LABELS = {
   claude_code_version: "Claude Code CLI",
   codex_cli_version: "Codex CLI",
   cursor_agent_version: "Cursor CLI (agent)",
+  t3_code_version: "T3 Code CLI (t3)",
 };
 
 function readVersion(cmd, args) {
@@ -34,16 +35,19 @@ const previous = JSON.parse(readFileSync(STATE_PATH, "utf8"));
 //   claude --version -> "2.1.197 (Claude Code)"
 //   codex --version  -> "codex-cli 0.142.4"
 //   agent --version  -> "2026.06.29-2ad2186"
+//   t3 --version     -> "t3 v0.1.13"
 const rawAntigravity = readVersion("agy", ["--version"]);
 const rawClaude = readVersion("claude", ["--version"]);
 const rawCodex = readVersion("codex", ["--version"]);
 const rawCursor = readVersion("agent", ["--version"]);
+const rawT3 = readVersion("t3", ["--version"]);
 
 const current = {
   antigravity_cli_version: rawAntigravity?.split(/\s+/)[0] ?? previous.antigravity_cli_version,
   claude_code_version: rawClaude?.split(" ")[0] ?? previous.claude_code_version,
   codex_cli_version: rawCodex?.split(" ").pop() ?? previous.codex_cli_version,
   cursor_agent_version: rawCursor ?? previous.cursor_agent_version,
+  t3_code_version: rawT3?.replace(/^(?:t3\s+)?v?/i, "").split(/\s+/)[0] || previous.t3_code_version,
 };
 
 const changedKeys = Object.keys(current).filter((k) => current[k] !== previous[k]);
